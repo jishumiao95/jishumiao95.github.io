@@ -17,13 +17,20 @@
             --muted: #847C77;      /* 暖褐色/灰褐 */
             --link: #5C524C;       /* 深灰褐 */
             --accent: #A46851;     /* 暖赭石/赤陶色（点缀） */
-            
+
             --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
             --sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+            /* Type scale — 4 sizes only */
+            --fs-name: 1.8rem;   /* sidebar name */
+            --fs-title: 0.95rem; /* entry titles */
+            --fs-body: 0.9rem;   /* about, news, subtitle, authors */
+            --fs-meta: 0.75rem;  /* section labels, dates, links, role */
         }
 
         body {
             font-family: var(--sans);
+            font-size: var(--fs-body);
             color: var(--text);
             line-height: 1.6;
             background-color: var(--bg);
@@ -44,7 +51,7 @@
 
         .sidebar h1 {
             font-family: var(--serif);
-            font-size: 1.8rem;
+            font-size: var(--fs-name);
             font-weight: 600;
             color: var(--text);
             margin-bottom: 12px;
@@ -52,7 +59,7 @@
         }
 
         .sidebar .role {
-            font-size: 0.75rem;
+            font-size: var(--fs-meta);
             font-weight: 500;
             color: var(--muted);
             letter-spacing: 0.08em;
@@ -72,15 +79,15 @@
             gap: 12px;
             color: var(--muted);
             text-decoration: none;
-            font-size: 0.75rem;
+            font-size: var(--fs-meta);
             font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            text-transform: none;
             transition: color 0.3s ease;
         }
 
         .social-links a:hover {
-            color: var(--accent); /* Hover 时带一点温暖的赤陶色 */
+            color: var(--accent);
         }
 
         .social-links svg {
@@ -110,7 +117,7 @@
             width: 160px;
             flex-shrink: 0;
             font-family: var(--sans);
-            font-size: 0.65rem;
+            font-size: var(--fs-meta);
             font-weight: 600;
             color: var(--muted);
             text-transform: uppercase;
@@ -133,8 +140,32 @@
             margin-bottom: 0;
         }
 
+        #experience .list-item,
+        #education .list-item,
+        #publications .list-item {
+            margin-bottom: 18px;
+        }
+
+        #experience .item-meta,
+        #education .item-meta,
+        #publications .item-meta {
+            margin-bottom: 4px;
+        }
+
+        #experience .item-title,
+        #education .item-title,
+        #publications .item-title {
+            margin-bottom: 2px;
+        }
+
+        #experience,
+        #education,
+        #publications {
+            margin-bottom: 48px;
+        }
+
         .item-meta {
-            font-size: 0.7rem;
+            font-size: var(--fs-meta);
             font-weight: 500;
             color: var(--muted);
             letter-spacing: 0.08em;
@@ -145,10 +176,15 @@
             gap: 8px;
         }
 
+        .item-meta.date-meta {
+            text-transform: none;
+            letter-spacing: 0.02em;
+        }
+
         .item-title {
             font-family: var(--serif);
             font-weight: 500;
-            font-size: 1.1rem;
+            font-size: var(--fs-title);
             color: var(--text);
             line-height: 1.4;
             margin-bottom: 6px;
@@ -160,7 +196,6 @@
             position: relative;
         }
 
-        /* 优化后的温暖下划线动画 */
         .item-title a::after {
             content: '';
             position: absolute;
@@ -169,7 +204,7 @@
             height: 1px;
             bottom: 0;
             left: 0;
-            background-color: var(--accent); /* 下划线用赭石色，非常高级 */
+            background-color: var(--accent);
             transform-origin: bottom right;
             transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
         }
@@ -180,14 +215,14 @@
         }
 
         .item-subtitle {
-            font-size: 0.9rem;
+            font-size: var(--fs-body);
             color: var(--muted);
             margin-bottom: 4px;
         }
 
         .authors {
             color: var(--muted);
-            font-size: 0.85rem;
+            font-size: var(--fs-body);
             margin-bottom: 8px;
             line-height: 1.6;
         }
@@ -198,7 +233,7 @@
         }
 
         .item-desc {
-            font-size: 0.85rem;
+            font-size: var(--fs-body);
             color: var(--muted);
             line-height: 1.6;
             margin-top: 8px;
@@ -214,7 +249,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.65rem;
+            font-size: var(--fs-meta);
             font-weight: 600;
             color: var(--link);
             text-decoration: none;
@@ -228,7 +263,7 @@
         }
 
         .about-text {
-            font-size: 0.95rem;
+            font-size: var(--fs-body);
             color: var(--text);
             line-height: 1.8;
             font-weight: 300;
@@ -236,7 +271,7 @@
 
         .news-list li {
             margin-bottom: 20px;
-            font-size: 0.9rem;
+            font-size: var(--fs-body);
             color: var(--text);
             line-height: 1.6;
             display: flex;
@@ -252,7 +287,7 @@
             font-family: var(--sans);
             font-weight: 500;
             color: var(--muted);
-            font-size: 0.7rem;
+            font-size: var(--fs-meta);
             letter-spacing: 0.05em;
             flex-shrink: 0;
             min-width: 60px;
@@ -344,30 +379,30 @@
             <div class="section-content">
                 <ul>
                     <li class="list-item">
-                        <div class="item-meta">Preprint · 2026</div>
+                        <div class="item-meta">arXiv · 2026</div>
                         <div class="item-title"><a href="#">SunnyParking: Multi-Shot Trajectory Generation and Motion State Awareness for Human-like Parking</a></div>
-                        <div class="authors"><span class="me">Jishu Miao</span>, Han Chen, Jiankun Zhai, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <div class="authors">Jishu Miao, Han Chen, Jiankun Zhai, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
                         <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
                         <div class="item-meta">IEICE Transactions · 2026</div>
                         <div class="item-title"><a href="#">YUKUIv2: A Key-point Driven Diffusion Planner for Multi-shot Autonomous Parking</a></div>
-                        <div class="authors"><span class="me">Jishu Miao</span>, Han Chen, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <div class="authors">Jishu Miao, Han Chen, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
                         <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
                         <div class="item-meta">VISAPP · 2021</div>
                         <div class="item-title"><a href="#">3D Object Detection with Normal-map on Point Clouds</a></div>
-                        <div class="authors"><span class="me">Jishu Miao</span>, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <div class="authors">Jishu Miao, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
                         <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Vision Eng. Workshop · 2020</div>
+                        <div class="item-meta">ViEW · 2020</div>
                         <div class="item-title"><a href="#">法線情報を追加した点群からの3次元物体検出の高精度化</a></div>
-                        <div class="authors"><span class="me">Jishu Miao</span>, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <div class="authors">Jishu Miao, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
                         <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
                 </ul>
@@ -379,25 +414,25 @@
             <div class="section-content">
                 <ul>
                     <li class="list-item">
-                        <div class="item-meta">Jun 2024 – Present</div>
+                        <div class="item-meta date-meta">Jun 2024 – Present</div>
                         <div class="item-title">AAD Onboard Software Senior Engineer</div>
                         <div class="item-subtitle">Jaguar Land Rover China · Shanghai, China</div>
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Jan 2022 – Jun 2024</div>
+                        <div class="item-meta date-meta">Jan 2022 – Jun 2024</div>
                         <div class="item-title">Perception Algorithm Engineer</div>
                         <div class="item-subtitle">DiDi Global · Shanghai, China</div>
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Jul 2021 – Jan 2022</div>
+                        <div class="item-meta date-meta">Jul 2021 – Jan 2022</div>
                         <div class="item-title">System Development Engineer</div>
                         <div class="item-subtitle">Geely Automobile Research Institute · Ningbo, China</div>
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Dec 2019</div>
+                        <div class="item-meta date-meta">Dec 2019</div>
                         <div class="item-title">Student Internship</div>
                         <div class="item-subtitle">Aisin · Nagoya, Japan</div>
                     </li>
@@ -410,19 +445,19 @@
             <div class="section-content">
                 <ul>
                     <li class="list-item">
-                        <div class="item-meta">Apr 2025 – Present</div>
+                        <div class="item-meta date-meta">Apr 2025 – Present</div>
                         <div class="item-title">Doctor of Philosophy, Computer Science</div>
                         <div class="item-subtitle">Chubu University</div>
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Sep 2018 – Mar 2021</div>
+                        <div class="item-meta date-meta">Sep 2018 – Mar 2021</div>
                         <div class="item-title">Master of Engineering, Computer Science</div>
                         <div class="item-subtitle">Chubu University</div>
                     </li>
 
                     <li class="list-item">
-                        <div class="item-meta">Sep 2014 – Jun 2018</div>
+                        <div class="item-meta date-meta">Sep 2014 – Jun 2018</div>
                         <div class="item-title">Bachelor of Engineering, Mechatronics</div>
                         <div class="item-subtitle">Shaoxing University</div>
                     </li>
