@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jishu Miao | Personal Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            /* 温润的纸质/大地色系板 */
+            --bg: #FBF9F6;         /* 燕麦米白 */
+            --text: #2D2A26;       /* 深暖黑/深咖 */
+            --muted: #847C77;      /* 暖褐色/灰褐 */
+            --link: #5C524C;       /* 深灰褐 */
+            --accent: #A46851;     /* 暖赭石/赤陶色（点缀） */
+            
+            --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+            --sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--bg);
+            display: flex;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === 左侧 Sidebar === */
+        .sidebar {
+            width: 300px;
+            padding: 80px 40px 60px 60px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            background-color: var(--bg);
+        }
+
+        .sidebar h1 {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar .role {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent); /* Hover 时带一点温暖的赤陶色 */
+        }
+
+        .social-links svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* === 右侧 Main Content === */
+        .main-content {
+            margin-left: 300px;
+            padding: 80px 80px 100px 40px;
+            max-width: 900px;
+            flex-grow: 1;
+        }
+
+        section {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 72px;
+        }
+
+        section h3 {
+            width: 160px;
+            flex-shrink: 0;
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding-top: 6px;
+        }
+
+        .section-content {
+            flex-grow: 1;
+            max-width: 600px;
+        }
+
+        ul { list-style: none; }
+
+        .list-item {
+            margin-bottom: 40px;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-meta {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-title {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .item-title a {
+            color: inherit;
+            text-decoration: none;
+            position: relative;
+        }
+
+        /* 优化后的温暖下划线动画 */
+        .item-title a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent); /* 下划线用赭石色，非常高级 */
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .item-title a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .item-subtitle {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .authors {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .me {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .item-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .item-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--link);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s ease;
+        }
+
+        .item-links a:hover {
+            color: var(--accent);
+        }
+
+        .about-text {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .news-list li {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .news-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .news-date {
+            font-family: var(--sans);
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+            min-width: 60px;
+            text-transform: uppercase;
+        }
+
+        /* === 响应式 === */
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                padding: 60px 30px 40px;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px 30px 80px;
+            }
+            section {
+                flex-direction: column;
+                margin-bottom: 56px;
+            }
+            section h3 {
+                width: 100%;
+                padding-top: 0;
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1>Jishu Miao</h1>
+        <div class="role">
+            Ph.D. Student<br>
+            Chubu University<br><br>
+            Senior Engineer<br>
+            Jaguar Land Rover
+        </div>
+
+        <div class="social-links">
+            <a href="mailto:miaoj1229@mprg.cs.chubu.ac.jp">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 7 9-7"/></svg>
+                Email
+            </a>
+            <a href="https://www.linkedin.com/in/jishu-miao" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M12 3l2.5 7.5H22l-6 4.5 2.5 7.5L12 18l-6.5 4.5L8 15 2 10.5h7.5z"/></svg>
+                ResearchGate
+            </a>
+            <a href="https://github.com/jishumiao95" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                GitHub
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="about">
+            <h3>About</h3>
+            <div class="section-content">
+                <p class="about-text">
+                    I am a Ph.D. student at the Machine Perception and Robotics Group (MPRG) under Prof. Takayoshi Yamashita, focusing on end-to-end autonomous driving. With extensive experience in autonomous driving algorithms, I have led the development of multi-task perception networks and have a strong foundation in AI.<br><br>
+                    I excel in bridging research and engineering, systematically tackling challenges in perception and decision-making. While my expertise lies in algorithm development, I have a deep understanding of the entire autonomous driving system. With strong execution, communication, and teamwork skills, I am committed to advancing autonomous driving.
+                </p>
+            </div>
+        </section>
+
+        <section id="news">
+            <h3>News</h3>
+            <div class="section-content">
+                <ul class="news-list">
+                    <li>
+                        <span class="news-date">Aug 26</span>
+                        <span>Attended MIRU2026 in Nagasaki to present our latest paper: "YUKUIv2: Key-point-guided Diffusion Planner for Multi-shot Autonomous Parking".</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="publications">
+            <h3>Publications</h3>
+            <div class="section-content">
+                <ul>
+                    <li class="list-item">
+                        <div class="item-meta">Preprint · 2026</div>
+                        <div class="item-title"><a href="#">SunnyParking: Multi-Shot Trajectory Generation and Motion State Awareness for Human-like Parking</a></div>
+                        <div class="authors"><span class="me">Jishu Miao</span>, Han Chen, Jiankun Zhai, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">IEICE Transactions · 2026</div>
+                        <div class="item-title"><a href="#">YUKUIv2: A Key-point Driven Diffusion Planner for Multi-shot Autonomous Parking</a></div>
+                        <div class="authors"><span class="me">Jishu Miao</span>, Han Chen, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">VISAPP · 2021</div>
+                        <div class="item-title"><a href="#">3D Object Detection with Normal-map on Point Clouds</a></div>
+                        <div class="authors"><span class="me">Jishu Miao</span>, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Vision Eng. Workshop · 2020</div>
+                        <div class="item-title"><a href="#">法線情報を追加した点群からの3次元物体検出の高精度化</a></div>
+                        <div class="authors"><span class="me">Jishu Miao</span>, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
+                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h3>Experience</h3>
+            <div class="section-content">
+                <ul>
+                    <li class="list-item">
+                        <div class="item-meta">Jun 2024 – Present</div>
+                        <div class="item-title">AAD Onboard Software Senior Engineer</div>
+                        <div class="item-subtitle">Jaguar Land Rover China · Shanghai, China</div>
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Jan 2022 – Jun 2024</div>
+                        <div class="item-title">Perception Algorithm Engineer</div>
+                        <div class="item-subtitle">DiDi Global · Shanghai, China</div>
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Jul 2021 – Jan 2022</div>
+                        <div class="item-title">System Development Engineer</div>
+                        <div class="item-subtitle">Geely Automobile Research Institute · Ningbo, China</div>
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Dec 2019</div>
+                        <div class="item-title">Student Internship</div>
+                        <div class="item-subtitle">Aisin · Nagoya, Japan</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h3>Education</h3>
+            <div class="section-content">
+                <ul>
+                    <li class="list-item">
+                        <div class="item-meta">Apr 2025 – Present</div>
+                        <div class="item-title">Doctor of Philosophy, Computer Science</div>
+                        <div class="item-subtitle">Chubu University</div>
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Sep 2018 – Mar 2021</div>
+                        <div class="item-title">Master of Engineering, Computer Science</div>
+                        <div class="item-subtitle">Chubu University</div>
+                    </li>
+
+                    <li class="list-item">
+                        <div class="item-meta">Sep 2014 – Jun 2018</div>
+                        <div class="item-title">Bachelor of Engineering, Mechatronics</div>
+                        <div class="item-subtitle">Shaoxing University</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
