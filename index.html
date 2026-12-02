@@ -193,25 +193,17 @@
         .item-title a {
             color: inherit;
             text-decoration: none;
-            position: relative;
+            background-image: linear-gradient(var(--accent), var(--accent));
+            background-position: 0% 100%;
+            background-repeat: no-repeat;
+            background-size: 0% 1px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            transition: background-size 0.3s cubic-bezier(0.86, 0, 0.07, 1);
         }
 
-        .item-title a::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            transform: scaleX(0);
-            height: 1px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--accent);
-            transform-origin: bottom right;
-            transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
-        }
-
-        .item-title a:hover::after {
-            transform: scaleX(1);
-            transform-origin: bottom left;
+        .item-title a:hover {
+            background-size: 100% 1px;
         }
 
         .item-subtitle {
@@ -367,6 +359,10 @@
             <div class="section-content">
                 <ul class="news-list">
                     <li>
+                        <span class="news-date">Nov 03</span>
+                        <span>Our paper "SunnyParking" has been accepted by IEEE Access.</span>
+                    </li>
+                    <li>
                         <span class="news-date">Aug 26</span>
                         <span>Attended MIRU2026 in Nagasaki to present our latest paper: "YUKUIv2: Key-point-guided Diffusion Planner for Multi-shot Autonomous Parking".</span>
                     </li>
@@ -383,28 +379,24 @@
                         <div class="item-title">
                              <a href="https://ieeexplore.ieee.org/document/11789576" target="_blank">SunnyParking: Multi-Shot Trajectory Generation and Motion State Awareness for Human-like Parking</a></div>
                         <div class="authors">Jishu Miao, Han Chen, Jiankun Zhai, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
-                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
                         <div class="item-meta">IEICE Transactions · 2026</div>
                         <div class="item-title"><a href="#">YUKUIv2: A Key-point Driven Diffusion Planner for Multi-shot Autonomous Parking</a></div>
                         <div class="authors">Jishu Miao, Han Chen, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
-                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
                         <div class="item-meta">VISAPP · 2021</div>
                         <div class="item-title"><a href="#">3D Object Detection with Normal-map on Point Clouds</a></div>
                         <div class="authors">Jishu Miao, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
-                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
 
                     <li class="list-item">
                         <div class="item-meta">ViEW · 2020</div>
                         <div class="item-title"><a href="#">法線情報を追加した点群からの3次元物体検出の高精度化</a></div>
                         <div class="authors">Jishu Miao, Tsubasa Hirakawa, Takayoshi Yamashita, Hironobu Fujiyoshi</div>
-                        <!-- <div class="item-links"><a href="#">View Paper</a></div> -->
                     </li>
                 </ul>
             </div>
